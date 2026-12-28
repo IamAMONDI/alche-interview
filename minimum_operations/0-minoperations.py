@@ -1,0 +1,29 @@
+#!/usr/bin/python3
+"""Module for calculating the minimum number of operations to reach n H's."""
+
+
+def minOperations(n):
+    """Calculates the fewest number of operations needed to result in
+    exactly n H characters in the file.
+
+    Args:
+        n (int): Target number of H characters.
+
+    Returns:
+        int: Fewest number of operations, or 0 if n is impossible.
+    """
+    if not isinstance(n, int) or isinstance(n, bool) or n <= 1:
+        return 0
+
+    operations = 0
+    divisor = 2
+    while divisor * divisor <= n:
+        while n % divisor == 0:
+            operations += divisor
+            n //= divisor
+        divisor += 1
+
+    if n > 1:
+        operations += n
+
+    return operations
